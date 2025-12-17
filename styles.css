@@ -846,6 +846,8 @@ header.scrolled {
     filter: grayscale(100%);
     opacity: 0.7;
     transition: all 0.4s ease;
+    border-radius: 10px;
+
 }
 
 .client-logo span {
@@ -1702,6 +1704,18 @@ footer {
     }
 }
 
+/* इसकी जगह यह नया कोड पेस्ट करें */
+@media (max-width: 576px) {
+    .logo-img {
+        height: 35px;
+        max-width: 120px;
+    }
+    
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
+    
+/* इस पूरे ब्लॉक को Replace करें */
 @media (max-width: 576px) {
     .logo-img {
         height: 35px;
@@ -1713,7 +1727,23 @@ footer {
     }
     
     .clients-grid {
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 0 10px;
+    }
+
+    .client-logo {
+        height: 100px;
+        padding: 10px;
+    }
+
+    /* यहाँ बदलाव किया गया है: इमेज को रंगीन बनाने के लिए */
+    .client-logo img {
+        max-height: 50px;
+        filter: grayscale(0%) !important; /* Black & white हटाता है */
+        opacity: 1 !important; /* पूरी तरह विजिबल करता है */
     }
 }
+}
+
 
