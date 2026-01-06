@@ -5,11 +5,11 @@ const navMenu = document.getElementById('nav-menu');
 if (mobileMenuBtn && navMenu) {
     mobileMenuBtn.addEventListener('click', () => {
         navMenu.classList.toggle('active');
-        mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
-            ? '<i class="fas fa-times"></i>' 
+        mobileMenuBtn.innerHTML = navMenu.classList.contains('active')
+            ? '<i class="fas fa-times"></i>'
             : '<i class="fas fa-bars"></i>';
     });
-    
+
     // Close mobile menu when clicking a link
     document.querySelectorAll('.nav-menu a').forEach(link => {
         link.addEventListener('click', () => {
@@ -25,13 +25,13 @@ const header = document.querySelector('header');
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
-    
+
     if (currentScroll > 100) {
         header.classList.add('scrolled');
     } else {
         header.classList.remove('scrolled');
     }
-    
+
     lastScroll = currentScroll;
 });
 
@@ -48,19 +48,19 @@ function showGroup(n) {
     testimonialGroups.forEach(group => {
         group.classList.remove('active');
     });
-    
+
     // Remove active class from all dots
     testimonialDots.forEach(dot => {
         dot.classList.remove('active');
     });
-    
+
     // Show the selected group and activate corresponding dot
     if (testimonialGroups[n] && testimonialDots[n]) {
         testimonialGroups[n].classList.add('active');
         testimonialDots[n].classList.add('active');
         currentGroup = n;
     }
-    
+
     // Update button states
     if (prevBtn && nextBtn) {
         prevBtn.disabled = currentGroup === 0;
@@ -116,13 +116,13 @@ if (testimonialGroups.length > 0) {
 // Form submission
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
+    contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        
+
         // Add animation to button
         const submitBtn = this.querySelector('button[type="submit"]');
         submitBtn.style.transform = 'scale(0.95)';
-        
+
         setTimeout(() => {
             submitBtn.style.transform = '';
             alert('Thank you for your message! We will get back to you soon.');
@@ -133,17 +133,17 @@ if (contactForm) {
 
 // Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
+    anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        
+
         const targetId = this.getAttribute('href');
-        if(targetId === '#') return;
-        
+        if (targetId === '#') return;
+
         const targetElement = document.querySelector(targetId);
-        if(targetElement) {
+        if (targetElement) {
             const headerHeight = header ? header.offsetHeight : 80;
             const targetPosition = targetElement.offsetTop - headerHeight;
-            
+
             window.scrollTo({
                 top: targetPosition,
                 behavior: 'smooth'
@@ -187,40 +187,40 @@ const observer = new IntersectionObserver((entries) => {
 document.addEventListener('DOMContentLoaded', () => {
     const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
     animatedElements.forEach(el => observer.observe(el));
-    
+
     // Add animation classes to service cards
     const serviceCards = document.querySelectorAll('.service-card');
     serviceCards.forEach((card, index) => {
         card.style.opacity = '0';
         card.style.transform = 'translateY(30px)';
         card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-        
+
         setTimeout(() => {
             card.style.opacity = '1';
             card.style.transform = 'translateY(0)';
         }, 100);
     });
-    
+
     // Add animation classes to team cards
     const teamCards = document.querySelectorAll('.team-card');
     teamCards.forEach((card, index) => {
         card.style.opacity = '0';
         card.style.transform = 'scale(0.9)';
         card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
-        
+
         setTimeout(() => {
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
         }, 200);
     });
-    
+
     // Add animation to stats
     const statItems = document.querySelectorAll('.stat-item');
     statItems.forEach((item, index) => {
         item.style.opacity = '0';
         item.style.transform = 'translateY(20px)';
         item.style.transition = `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`;
-        
+
         setTimeout(() => {
             item.style.opacity = '1';
             item.style.transform = 'translateY(0)';
@@ -229,16 +229,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Counter animation for stats
-function animateCounter(element, target, duration = 2000) {
+function animateCounter(element, target, duration = 2000, suffix = '') {
     let start = 0;
     const increment = target / (duration / 16);
     const timer = setInterval(() => {
         start += increment;
         if (start >= target) {
-            element.textContent = target;
+            element.textContent = target + suffix;
             clearInterval(timer);
         } else {
-            element.textContent = Math.floor(start);
+            element.textContent = Math.floor(start) + suffix;
         }
     }, 16);
 }
@@ -252,9 +252,11 @@ const statsObserver = new IntersectionObserver((entries) => {
             if (statNumber) {
                 const text = statNumber.textContent;
                 const number = parseInt(text.replace(/\D/g, ''));
+                const suffix = text.replace(/[0-9]/g, '').trim(); // Capture suffix like + or %
+
                 if (!isNaN(number)) {
-                    statNumber.textContent = '0';
-                    animateCounter(statNumber, number);
+                    statNumber.textContent = '0' + suffix;
+                    animateCounter(statNumber, number, 2000, suffix);
                 }
             }
         }
@@ -277,13 +279,13 @@ if (hero) {
         const { width, height } = hero.getBoundingClientRect();
         const xPos = (clientX / width - 0.5) * 50;
         const yPos = (clientY / height - 0.5) * 50;
-        
+
         heroOrbs.forEach((orb, index) => {
             const speed = (index + 1) * 0.3;
             orb.style.transform = `translate(${xPos * speed}px, ${yPos * speed}px)`;
         });
     });
-    
+
     // Scroll parallax for hero background
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
@@ -292,7 +294,7 @@ if (hero) {
             hero.style.backgroundPositionY = `${scrolled * parallaxSpeed}px`;
         }
     });
-    
+
     // Animate particles on scroll
     let lastScroll = 0;
     window.addEventListener('scroll', () => {
@@ -323,31 +325,31 @@ if (whatsappButton) {
 
 // Add hover effect to buttons
 document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('mouseenter', function() {
+    btn.addEventListener('mouseenter', function () {
         this.style.transform = 'translateY(-5px) scale(1.05)';
     });
-    
-    btn.addEventListener('mouseleave', function() {
+
+    btn.addEventListener('mouseleave', function () {
         this.style.transform = 'translateY(0) scale(1)';
     });
 });
 
 // Add ripple effect to buttons
 document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
+    btn.addEventListener('click', function (e) {
         const ripple = document.createElement('span');
         const rect = this.getBoundingClientRect();
         const size = Math.max(rect.width, rect.height);
         const x = e.clientX - rect.left - size / 2;
         const y = e.clientY - rect.top - size / 2;
-        
+
         ripple.style.width = ripple.style.height = size + 'px';
         ripple.style.left = x + 'px';
         ripple.style.top = y + 'px';
         ripple.classList.add('ripple');
-        
+
         this.appendChild(ripple);
-        
+
         setTimeout(() => {
             ripple.remove();
         }, 600);
@@ -392,7 +394,7 @@ if ('IntersectionObserver' in window) {
             }
         });
     });
-    
+
     document.querySelectorAll('img[data-src]').forEach(img => {
         imageObserver.observe(img);
     });
@@ -402,7 +404,7 @@ if ('IntersectionObserver' in window) {
 window.addEventListener('load', () => {
     document.body.style.opacity = '0';
     document.body.style.transition = 'opacity 0.5s ease';
-    
+
     setTimeout(() => {
         document.body.style.opacity = '1';
     }, 100);
@@ -412,7 +414,7 @@ window.addEventListener('load', () => {
 function typeWriter(element, text, speed = 100) {
     let i = 0;
     element.textContent = '';
-    
+
     function type() {
         if (i < text.length) {
             element.textContent += text.charAt(i);
@@ -420,7 +422,7 @@ function typeWriter(element, text, speed = 100) {
             setTimeout(type, speed);
         }
     }
-    
+
     type();
 }
 
@@ -446,7 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clientLogos.forEach(logo => {
         const img = logo.querySelector('img');
         const span = logo.querySelector('span');
-        
+
         if (img) {
             // Check if image loaded successfully
             img.addEventListener('error', () => {
@@ -455,14 +457,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     span.style.display = 'flex';
                 }
             });
-            
+
             // If image loads successfully, hide span
             img.addEventListener('load', () => {
                 if (span) {
                     span.style.display = 'none';
                 }
             });
-            
+
             // Check if image already failed to load
             if (!img.complete || img.naturalHeight === 0) {
                 // Image might have failed, show text as fallback
